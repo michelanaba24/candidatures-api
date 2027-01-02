@@ -11,12 +11,11 @@ import java.util.List;
 public class CandidatureController {
 
     private final CandidatureRepository candidatureRepository;
+    private final Integer utilisateurId = 1; // Remplacez par l'ID de l'utilisateur connecté
 
     public CandidatureController(CandidatureRepository candidatureRepository) {
         this.candidatureRepository = candidatureRepository;
     }
-
-    private final List<Candidature> candidatures = new ArrayList();
 
 
     @GetMapping("/candidatures")
@@ -24,14 +23,12 @@ public class CandidatureController {
         return candidatureRepository.findAll();
     }
 
-//    @PostMapping("/candidatures")
-//    @ResponseStatus(HttpStatus.CREATED)
-//    public Candidature createCandidature(@RequestBody AddCandidatureRequest candidatureRequest) {
-//        int newId = candidatures.size() + 1;
-//        Candidature candidature = new Candidature(newId, candidatureRequest.entreprise(), candidatureRequest.poste(), candidatureRequest.statut());
-//        candidatures.add(candidature);
-//        return candidature;
-//    }
+    @PostMapping("/candidatures")
+    @ResponseStatus(HttpStatus.CREATED)
+    public Candidature createCandidature(@RequestBody AddCandidatureRequest candidatureRequest) {
+        Candidature candidature = new Candidature(candidatureRequest.entreprise(), candidatureRequest.poste(), candidatureRequest.statut(), utilisateurId);
+        return candidatureRepository.save(candidature);
+    }
 
     @GetMapping("/candidatures/{id}")
     public Candidature getCandidatureById(@PathVariable int id) {

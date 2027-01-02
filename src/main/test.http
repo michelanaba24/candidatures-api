@@ -1,7 +1,7 @@
 POST http://localhost:8080/candidatures
 Content-Type: application/json
 
-{ "entreprise": "Desjardins", "poste": "Stage web", "statut": "Envoyée" }
+{ "entreprise": "Scotia", "poste": "Stage genie logiciel", "statut": "Envoyée" }
 
 ###
 GET http://localhost:8080/candidatures

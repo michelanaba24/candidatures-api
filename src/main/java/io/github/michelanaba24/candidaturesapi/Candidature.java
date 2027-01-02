@@ -16,17 +16,20 @@ public class Candidature {
     private String entreprise;
     private String poste;
     private String statut;
+    private Integer utilisateurId;
 
     protected Candidature() {}   // exigé par JPA
 
-    public Candidature(String entreprise, String poste, String statut) {
+    public Candidature(String entreprise, String poste, String statut, Integer utilisateurId) {
         this.entreprise = entreprise;
         this.poste = poste;
         this.statut = statut;
+        this.utilisateurId = utilisateurId;
     }
 
     public Integer getId() { return id; }
     public String getEntreprise() { return entreprise; }
     public String getPoste() { return poste; }
     public String getStatut() { return statut; }
+    public Integer getUtilisateurId() { return utilisateurId; }
 }
