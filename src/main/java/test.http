@@ -5,3 +5,7 @@ Content-Type: application/json
 
 ###
 GET http://localhost:8080/candidatures
+###
+GET  http://localhost:8080/candidatures/2
+###
+GET  http://localhost:8080/candidatures/99

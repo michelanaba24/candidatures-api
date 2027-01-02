@@ -2,6 +2,7 @@ package io.github.michelanaba24.candidaturesapi;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,6 +32,14 @@ public class CandidatureController {
         Candidature candidature = new Candidature(newId, candidatureRequest.entreprise(), candidatureRequest.poste(), candidatureRequest.statut());
         candidatures.add(candidature);
         return candidature;
+    }
+
+    @GetMapping("/candidatures/{id}")
+    public Candidature getCandidatureById(@PathVariable int id) {
+        return candidatures.stream()
+                .filter(candidature -> candidature.id() == id)
+                .findFirst()
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Candidature not found"));
     }
 
 }
