@@ -1,4 +1,32 @@
 package io.github.michelanaba24.candidaturesapi;
 
-public record Candidature(int id, String entreprise, String poste, String statut) {
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity
+public class Candidature {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+
+    private String entreprise;
+    private String poste;
+    private String statut;
+
+    protected Candidature() {}   // exigé par JPA
+
+    public Candidature(String entreprise, String poste, String statut) {
+        this.entreprise = entreprise;
+        this.poste = poste;
+        this.statut = statut;
+    }
+
+    public Integer getId() { return id; }
+    public String getEntreprise() { return entreprise; }
+    public String getPoste() { return poste; }
+    public String getStatut() { return statut; }
 }
